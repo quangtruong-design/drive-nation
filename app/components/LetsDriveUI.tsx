@@ -78,7 +78,7 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick
         <div className="bg-black h-[442px] flex items-center justify-center relative">
           <div className="text-center">
             <h2 className="text-[#ffce00] font-black text-2xl leading-8 mb-4">
-              LET'S DRIVE
+              LET&apos;S DRIVE
             </h2>
             <p className="text-white text-sm leading-5">
               Drive Fast, Rule the Streets!

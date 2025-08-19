@@ -10,19 +10,11 @@ interface LauncherPlayProps {
 }
 
 const LauncherPlay: React.FC<LauncherPlayProps> = ({ onDriveClick, onNewsClick }) => {
-  const [showRightSidebar, setShowRightSidebar] = useState(false);
+  const [showRightSidebar] = useState(false);
 
   const handlePlayClick = () => {
     console.log('Play button clicked');
     // Add your play logic here
-  };
-
-  const handleNewsClick = () => {
-    setShowRightSidebar(true);
-    // Add a delay before calling the parent onNewsClick
-    setTimeout(() => {
-      onNewsClick();
-    }, 300); // 300ms delay for animation
   };
 
   const handleEventClick = () => {
@@ -38,16 +30,6 @@ const LauncherPlay: React.FC<LauncherPlayProps> = ({ onDriveClick, onNewsClick }
   const handleTrailerClick = () => {
     console.log('Trailer clicked');
     // Add your trailer logic here
-  };
-
-  const handleUserClick = () => {
-    console.log('User clicked');
-    // Add your user logic here
-  };
-
-  const handlePowerClick = () => {
-    console.log('Power clicked');
-    // Add your power logic here
   };
 
   return (
