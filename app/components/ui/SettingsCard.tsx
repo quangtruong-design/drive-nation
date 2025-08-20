@@ -11,11 +11,11 @@ interface SettingsCardProps {
 const SettingsCard: React.FC<SettingsCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[190px] h-[80px] cursor-pointer ${className}`}
+      className={`relative w-[190px] h-[80px] cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}
-      <div className="absolute inset-0 bg-white rounded-[10px] overflow-hidden border border-gray-200">
+      <div className="absolute inset-0 bg-white rounded-[10px] overflow-hidden border border-gray-200 transition-all duration-300 hover:bg-gray-50 hover:border-gray-300">
         
         {/* Content Container */}
         <div className="absolute inset-0 flex items-center justify-between px-6">
@@ -26,7 +26,7 @@ const SettingsCard: React.FC<SettingsCardProps> = ({ onClick, className = '' }) 
 
           {/* SETTINGS Text */}
           <div className="flex items-center justify-center">
-            <h2 className="font-black text-[20px] leading-[28px] text-[#8E8E8E] tracking-wider">
+            <h2 className="font-black text-[16px] leading-[24px] text-[#8E8E8E] tracking-wider">
               SETTINGS
             </h2>
           </div>

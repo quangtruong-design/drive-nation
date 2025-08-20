@@ -53,9 +53,9 @@ const GameArea: React.FC<GameAreaProps> = ({
 
       {/* Section 2: Main Cards Section */}
       <div className="relative w-full min-h-[500px] flex items-center justify-center py-5">
-        <div className="flex items-start justify-center gap-1">
+        <div className="flex items-start justify-center gap-4">
           {/* Left Column */}
-          <div className="flex flex-col gap-1 w-[280px]">
+          <div className="flex flex-col gap-4 w-[280px]">
             <GarageCard 
               onClick={() => console.log('Garage clicked!')}
               className="w-[280px] h-[300px]"
@@ -68,12 +68,12 @@ const GameArea: React.FC<GameAreaProps> = ({
             </div>
           </div>
           {/* Middle Column */}
-          <div className="flex flex-col gap-1 w-[600px]">
+          <div className="flex flex-col gap-4 w-[600px]">
             <LetsDriveCard 
               onClick={() => console.log('Let\'s Drive clicked!')}
               className="w-[600px] h-[300px]"
             />
-            <div className="flex gap-1">
+            <div className="flex gap-4">
               <NewsCard 
                 onClick={() => console.log('News clicked!')}
                 className="w-[400px] h-[280px]"
@@ -85,12 +85,12 @@ const GameArea: React.FC<GameAreaProps> = ({
             </div>
           </div>
           {/* Right Column */}
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-4">
             <GiftDropCard 
               onClick={() => console.log('Gift Drop clicked!')}
               className="w-[280px] h-[300px]"
             />
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-4">
               <SettingsCard 
                 onClick={() => console.log('Settings clicked!')}
                 className="w-[190px] h-[80px]"

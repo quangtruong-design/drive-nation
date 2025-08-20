@@ -8,7 +8,7 @@ interface StatsCardProps {
 
 const StatsCard: React.FC<StatsCardProps> = ({ className = '' }) => {
   return (
-    <div className={`relative w-[200px] h-[60px] rounded-[8px] overflow-hidden ${className}`}>
+    <div className={`relative w-[200px] h-[50px] rounded-[8px] overflow-hidden ${className}`}>
       {/* Left Section - White Background with "DC" */}
       <div className="absolute left-0 top-0 w-[25%] h-full bg-white flex items-center justify-center">
         <span className="font-black text-black text-lg tracking-wider">DC</span>

@@ -36,14 +36,14 @@ const NewsCard: React.FC<NewsCardProps> = ({ onClick, className = '' }) => {
 
   return (
     <div 
-      className={`relative w-[400px] h-[280px] cursor-pointer ${className}`}
+      className={`relative w-[400px] h-[280px] cursor-pointer transition-all duration-300 ease-out hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}
-      <div className="absolute inset-0 bg-white rounded-[10px] overflow-hidden">
+      <div className="absolute inset-0 bg-white rounded-[10px] overflow-hidden transition-all duration-300 hover:bg-gray-50">
         
         {/* Image Slider Container */}
-        <div className="relative w-[486px] h-[291px] mx-auto">
+        <div className="relative w-[400px] h-[291px] mx-auto">
           {/* Background Image */}
           <div className="absolute inset-0">
             <Image
