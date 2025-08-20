@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { User } from 'lucide-react';
 import LetsDriveCard from './ui/LetsDriveCard';
 import GarageCard from './ui/GarageCard';
+import GiftDropCard from './ui/GiftDropCard';
 
 interface GameAreaProps {
   onNewsClick: () => void;
@@ -127,6 +128,10 @@ const GameArea: React.FC<GameAreaProps> = ({
               <LetsDriveCard 
                 onClick={() => console.log('Let&apos;s Drive clicked!')}
                 className="w-[753px] h-[376px]"
+              />
+              <GiftDropCard 
+                onClick={() => console.log('Gift Drop clicked!')}
+                className="w-[351px] h-[376px]"
               />
             </div>
 
