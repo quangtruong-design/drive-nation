@@ -116,13 +116,15 @@ const LauncherTrailer: React.FC<LauncherTrailerProps> = ({
         <div className="flex-1 px-4 pb-8">
           <div className="bg-black/20 backdrop-blur-md border border-white/20 rounded-[20px] p-[10px] h-full flex items-center justify-center">
             <div className="w-full h-full">
-              <iframe
-                src="https://www.youtube.com/embed/D9syciL3Xsg?si=W9Fr8g09HS8nHZkE"
+              <video
+                src="https://github.com/quangtruong-design/regent-studio/releases/download/v1.0.0/shot_1.mp4"
                 title="Drive Nation Trailer"
                 className="w-full h-full rounded-lg"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              ></iframe>
+                controls
+                preload="metadata"
+              >
+                Your browser does not support the video tag.
+              </video>
             </div>
           </div>
         </div>

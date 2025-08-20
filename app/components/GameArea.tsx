@@ -44,7 +44,7 @@ const GameArea: React.FC<GameAreaProps> = ({
   onTutorialPrevious
 }) => {
   const handleBackClick = () => {
-    onGoToGameModes();
+    onGoToLauncher();
   };
 
   const handleLetsDriveClick = () => {

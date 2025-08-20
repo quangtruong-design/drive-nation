@@ -48,6 +48,7 @@ interface LetsDriveUIProps {
   onMailClick: () => void;
   onTrailerClick: () => void;
   onGoToLauncher: () => void;
+  onGoToGameArea: () => void;
   currentScreen: string;
 }
 
@@ -59,6 +60,7 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
   onMailClick,
   onTrailerClick,
   onGoToLauncher,
+  onGoToGameArea,
   currentScreen 
 }) => {
   return (
@@ -81,7 +83,7 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
         <div className="flex-1 flex items-center justify-center pt-10">
           <div className="text-center">
             <h1 className="text-white font-black text-4xl md:text-5xl leading-tight mb-8 tracking-wider drop-shadow-lg">
-              CHOSE MODE
+              CHOOSE MODE
             </h1>
             
             {/* Game Mode Cards */}
@@ -117,14 +119,12 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
               >
                 Tab
               </Button>
-              <Button
-                onClick={onBackClick}
-                variant="ghost"
-                size="sm"
-                className="text-white text-xl font-black px-0"
+              <button
+                onClick={onGoToGameArea}
+                className="text-white text-xl font-black px-0 opacity-50 hover:opacity-100 transition-opacity duration-200 cursor-pointer"
               >
                 BACK
-              </Button>
+              </button>
             </div>
           </div>
         </div>

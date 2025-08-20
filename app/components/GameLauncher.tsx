@@ -119,6 +119,7 @@ const GameLauncher: React.FC = () => {
           onMailClick={handleMailClick}
           onTrailerClick={handleTrailerClick}
           onGoToLauncher={handleGoToLauncher}
+          onGoToGameArea={() => setCurrentScreen('game-area')}
           currentScreen={currentScreen}
         />
       )}
@@ -132,6 +133,7 @@ const GameLauncher: React.FC = () => {
           onMailClick={handleMailClick}
           onTrailerClick={handleTrailerClick}
           onGoToLauncher={handleGoToLauncher}
+          onGoToGameArea={() => setCurrentScreen('game-area')}
           currentScreen={currentScreen}
         />
       )}
