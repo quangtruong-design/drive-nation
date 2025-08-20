@@ -21,7 +21,7 @@ const RightSidebar: React.FC<RightSidebarProps> = ({
   return (
     <div className="absolute right-0 top-0 w-20 md:w-24 h-full">
       {/* Background with backdrop blur */}
-      <div className="absolute inset-0 bg-gray-300/10 backdrop-blur-[5px] rounded-l-[40px]"></div>
+      <div className="absolute inset-0 bg-gray-300/10 backdrop-blur-[5px] rounded-r-[40px]"></div>
       
       {/* User Profile - Yellow */}
       <div className="absolute top-[21px] left-[18px] md:left-[18px]">
@@ -87,8 +87,8 @@ const RightSidebar: React.FC<RightSidebarProps> = ({
         </button>
       </div>
 
-      {/* Power Button */}
-      <div className="absolute top-[695px] left-[15px] md:left-[23px]">
+      {/* Power Button - anchored bottom center */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
         <button
           onClick={onPowerClick}
           className="w-[42px] h-[42px] md:w-[50px] md:h-[50px] rounded-full flex items-center justify-center hover:bg-gray-900 transition-colors"

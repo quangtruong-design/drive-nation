@@ -9,9 +9,10 @@ import RightSidebar from './ui/RightSidebar';
 
 interface LauncherNewsProps {
   onNewsItemClick: (itemId: string) => void;
+  onGoToEvents?: () => void;
 }
 
-const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick }) => {
+const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick, onGoToEvents }) => {
   const handlePlayClick = () => {
     console.log('Play button clicked');
     // Add your play logic here
@@ -23,8 +24,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick }) => {
   };
 
   const handleEventClick = () => {
-    console.log('Event clicked');
-    // Add your event logic here
+    if (onGoToEvents) onGoToEvents();
   };
 
   const handleMailClick = () => {
@@ -97,7 +97,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick }) => {
       />
 
       {/* Main Content Area */}
-      <div className="absolute left-24 md:left-28 lg:left-28 right-24 md:right-28 lg:right-28 top-0 h-full flex flex-col overflow-y-auto custom-scrollbar">
+      <div className="absolute left-24 md:left-28 lg:left-28 right-24 md:right-28 lg:right-28 top-0 h-full flex flex-col overflow-y-auto overflow-x-hidden no-scrollbar">
         {/* Account Info - Top Right */}
         <div className="flex items-center justify-end gap-2 md:gap-4 pt-8 mb-8 px-4">
           <div className="text-white text-right">
@@ -170,11 +170,11 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick }) => {
               </p>
             </Card>
 
-            {/* Side News Items - 2 horizontal cards */}
+            {/* Side News Items - 2 horizontal cards (same height) */}
             <div className="flex flex-col xl:flex-row gap-4">
               <Card 
                 variant="news"
-                className="flex-1 p-4 cursor-pointer card-hover"
+                className="flex-1 p-4 cursor-pointer card-hover min-h-[270px]"
                 onClick={() => onNewsItemClick('side-1')}
               >
                 <div className="h-[208px] bg-gray-300/20 border border-gray-400/50 rounded-[20px] mb-3 flex items-center justify-center">
@@ -182,14 +182,15 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick }) => {
                 </div>
                 <h4 className="text-white text-sm font-black tracking-wide">Side News 1</h4>
               </Card>
-                              <Card 
-                  variant="news"
-                  className="w-full xl:w-[179px] h-[179px] cursor-pointer card-hover"
-                  onClick={() => onNewsItemClick('side-2')}
-                >
-                <div className="w-full h-full bg-gray-300/20 border border-gray-400/50 rounded-[20px] flex items-center justify-center">
+              <Card 
+                variant="news"
+                className="flex-1 p-4 cursor-pointer card-hover min-h-[270px]"
+                onClick={() => onNewsItemClick('side-2')}
+              >
+                <div className="h-[208px] bg-gray-300/20 border border-gray-400/50 rounded-[20px] mb-3 flex items-center justify-center">
                   <div className="text-white/50 text-xs">Side News 2</div>
                 </div>
+                <h4 className="text-white text-sm font-black tracking-wide">Side News 2</h4>
               </Card>
             </div>
           </div>

@@ -4,8 +4,9 @@ import React, { useState } from 'react';
 import LetsDriveUI from './LetsDriveUI';
 import LauncherPlay from './LauncherPlay';
 import LauncherNews from './LauncherNews';
+import LauncherEvents from './LauncherEvents';
 
-type ScreenType = 'launcher' | 'game-modes' | 'news';
+type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events';
 
 const GameLauncher: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('launcher');
@@ -20,6 +21,10 @@ const GameLauncher: React.FC = () => {
 
   const handleNewsClick = () => {
     setCurrentScreen('news');
+  };
+
+  const handleEventsClick = () => {
+    setCurrentScreen('events');
   };
 
   const handleNewsItemClick = (itemId: string) => {
@@ -49,6 +54,13 @@ const GameLauncher: React.FC = () => {
       {currentScreen === 'news' && (
         <LauncherNews 
           onNewsItemClick={handleNewsItemClick}
+          onGoToEvents={handleEventsClick}
+        />
+      )}
+
+      {currentScreen === 'events' && (
+        <LauncherEvents 
+          onBackToNews={handleNewsClick}
         />
       )}
     </div>

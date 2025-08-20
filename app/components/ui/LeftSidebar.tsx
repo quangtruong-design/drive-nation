@@ -25,7 +25,7 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
   return (
     <div className="absolute left-0 top-0 w-20 md:w-24 h-full">
       {/* Background with backdrop blur - same as right sidebar */}
-      <div className="absolute inset-0 bg-gray-300/10 backdrop-blur-[5px] rounded-r-[40px]"></div>
+      <div className="absolute inset-0 bg-gray-300/10 backdrop-blur-[5px] rounded-l-[40px]"></div>
       
       {/* Logo in top left */}
       <div className="absolute top-6 left-2 md:left-4">
