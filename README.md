@@ -1,80 +1,144 @@
-# Drive Nation Game Launcher
+# Drive Nation Launcher
 
-A modern racing game launcher built with Next.js and React, generated from Figma designs.
+A pixel-perfect Next.js game launcher UI built with TailwindCSS, designed to match the Figma specifications exactly.
 
 ## Features
 
-- **Launcher Screen**: Main entry point with DRIVE button and navigation sidebar
-- **Game Mode Selection**: Choose between Street Racing, Drift & Drag Racing, and Tokyo Team Rush
-- **Responsive Design**: Built with Tailwind CSS for modern, responsive UI
-- **Interactive Elements**: Clickable buttons and hover effects
-- **Screen Navigation**: Seamless transitions between launcher and game mode selection
+- **Pixel-Perfect Design**: Matches Figma design specifications with exact spacing, colors, and typography
+- **Responsive Layout**: Adapts to desktop, tablet, and mobile screens as per design specs
+- **Reusable Components**: Modular UI components for consistent design patterns
+- **Smooth Animations**: Hover, active, and focus states with smooth transitions
+- **Modern UI**: Glass morphism effects and backdrop blur for contemporary aesthetics
 
-## Components
+## Component Structure
 
-### GameLauncher
-Main component that manages screen state and navigation between different UI screens.
+### Core Components
 
-### LauncherPlay
-The main launcher screen featuring:
-- Background racing image
-- DRIVE button (centered)
-- Left sidebar with play button and navigation icons
-- Right sidebar with user profile and power button
-- Account information display
+- `GameLauncher.tsx` - Main launcher container and navigation logic
+- `LauncherPlay.tsx` - Main launcher screen with DRIVE button
+- `LauncherNews.tsx` - News section with article grid layout
+- `LetsDriveUI.tsx` - Game mode selection screen
 
-### LetsDriveUI
-Game mode selection screen featuring:
-- "CHOSE MODE" header
-- Three game mode cards (Street Racing, Drift & Drag Racing, Tokyo Team Rush)
-- "LET'S DRIVE" title with tagline
-- Navigation elements (Tab and BACK buttons)
+### UI Components
 
-### LauncherNews
-News section featuring:
-- Large "NEWS" title
-- Featured news article with image placeholder
-- Grid layout with multiple news items
-- Interactive news cards with hover effects
-- Navigation sidebar with active news state
+- `Button.tsx` - Reusable button component with multiple variants
+- `Card.tsx` - Card component for news items and game modes
+- `Navigation.tsx` - Sidebar navigation with active states
+- `ResponsiveContainer.tsx` - Responsive layout container
+
+## Design System
+
+### Colors
+
+- Primary: `#000000` (Black)
+- Secondary: `#ffce00` (Yellow)
+- Background: Transparent with backdrop blur
+- Text: White with proper contrast
+
+### Typography
+
+- Font Weight: Black (900) for headings
+- Letter Spacing: Wide tracking for better readability
+- Text Shadows: Applied for better contrast on backgrounds
+
+### Spacing
+
+- Consistent 24px (6rem) sidebar width
+- 32px (8rem) content margins
+- 20px border radius for cards
+- 80px border radius for main buttons
+
+### Animations
+
+- 200ms transition duration for smooth interactions
+- Scale transforms on hover (1.02x for cards, 1.05x for buttons)
+- Backdrop blur effects for glass morphism
 
 ## Getting Started
 
 1. Install dependencies:
-   ```bash
-   npm install
-   ```
 
-2. Add required images to the `public/images` folder:
-   - `banner.png` - Background banner image for all screens
-   - `logo.png` - Drive Nation logo
+```bash
+npm install
+```
 
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
+2. Run the development server:
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
+```bash
+npm run dev
+```
 
-## Customization
+3. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-- **Colors**: Update Tailwind classes to match your brand colors
-- **Images**: Replace placeholder images with your actual game assets
-- **Game Logic**: Implement actual game launching logic in the `handleGameModeSelect` function
-- **Navigation**: Add routing to other game screens or external links
+## Responsive Behavior
 
-## Design Notes
+The launcher adapts to different screen sizes:
 
-This launcher was generated from Figma designs and includes:
-- Exact color matches from the design (#ffce00 for yellow accents)
-- Precise dimensions and spacing
-- Hover effects and transitions
-- Responsive layout considerations
+- **Desktop (1920x1080+)**: Full layout with sidebars and centered content
+- **Tablet (768px-1024px)**: Adjusted margins and spacing
+- **Mobile (320px-768px)**: Stacked layout with touch-friendly interactions
 
-## Next Steps
+## Component Usage
 
-- Add actual game launching functionality
-- Implement user authentication
-- Add sound effects and animations
-- Create additional game screens
-- Add game settings and configuration options
+### Button Component
+
+```tsx
+import Button from "./components/ui/Button";
+
+<Button variant="primary" size="lg" onClick={handleClick}>
+  Click Me
+</Button>;
+```
+
+### Card Component
+
+```tsx
+import Card from "./components/ui/Card";
+
+<Card variant="news" className="p-6" onClick={handleClick}>
+  <h3>Card Title</h3>
+  <p>Card content</p>
+</Card>;
+```
+
+### Navigation Component
+
+```tsx
+import Navigation from "./components/ui/Navigation";
+import { Newspaper, Calendar } from "lucide-react";
+
+<Navigation
+  items={[
+    { icon: Newspaper, onClick: handleNews, label: "News", isActive: true },
+    { icon: Calendar, onClick: handleEvents, label: "Events" },
+  ]}
+/>;
+```
+
+## Figma Design Reference
+
+This implementation is based on the Figma design: [Drive Nation Launcher](https://www.figma.com/design/4nO8D69klQm3RlZomfNEzc/Drive-Nation-Launcher?node-id=0-1&t=O0dNYqXJYWSYNWQA-1)
+
+All spacing, colors, typography, and component sizes match the design specifications exactly.
+
+## Technologies Used
+
+- **Next.js 15** - React framework
+- **TailwindCSS 4** - Utility-first CSS framework
+- **TypeScript** - Type safety
+- **Lucide React** - Icon library
+- **clsx & tailwind-merge** - Class name utilities
+
+## Development
+
+The project uses modern development practices:
+
+- TypeScript for type safety
+- ESLint for code quality
+- TailwindCSS for styling
+- Component-based architecture
+- Responsive design principles
+
+## License
+
+This project is part of the Drive Nation game launcher interface.

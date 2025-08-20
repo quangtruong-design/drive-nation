@@ -2,7 +2,10 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Play, Newspaper, Calendar, Mail, Video, User, Power } from 'lucide-react';
+import { User } from 'lucide-react';
+import Card from './ui/Card';
+import LeftSidebar from './ui/LeftSidebar';
+import RightSidebar from './ui/RightSidebar';
 
 interface LauncherNewsProps {
   onNewsItemClick: (itemId: string) => void;
@@ -44,184 +47,150 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick }) => {
     // Add your power logic here
   };
 
+  const handleXIconClick = () => {
+    console.log('X Icon clicked');
+    // Add your X icon logic here
+  };
+
+  const handleYouTubeClick = () => {
+    console.log('YouTube clicked');
+    // Add your YouTube logic here
+  };
+
+  const handleCustomerClick = () => {
+    console.log('Customer clicked');
+    // Add your customer logic here
+  };
+
   return (
-    <div className="relative w-full h-screen bg-white rounded-[40px] overflow-hidden">
-      {/* Background Image */}
+    <div className="relative w-full h-screen bg-black overflow-hidden">
+      {/* Background Image - Dark forest/misty background */}
       <div className="absolute inset-0">
         <Image
           src="/images/banner.png"
           alt="Drive Nation Banner"
           fill
-          className="object-cover"
+          className="object-cover brightness-50"
           priority
         />
+        {/* Dark overlay for better contrast */}
+        <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
       {/* Left Sidebar */}
-      <div className="absolute left-0 top-0 w-24 h-full bg-white/10 backdrop-blur-md">
-        {/* Play Button */}
-        <div className="absolute top-1/2 left-4 transform -translate-y-1/2">
-          <button
-            onClick={handlePlayClick}
-            className="w-[50px] h-[50px] bg-black rounded-full flex items-center justify-center relative hover:bg-gray-800 transition-colors"
-          >
-            <Play className="w-6 h-6 text-white" />
-          </button>
-        </div>
-
-        {/* Navigation Icons */}
-        <div className="absolute bottom-8 left-4">
-          <div className="w-[60px] h-[180px] bg-black rounded-[28px] flex flex-col items-center justify-center py-4 space-y-3">
-            {/* News - Active state */}
-            <button
-              onClick={handleNewsClick}
-              className="w-10 h-10 bg-gray-500 rounded-full flex items-center justify-center hover:bg-gray-600 transition-colors"
-            >
-              <Newspaper className="w-5 h-5 text-white" />
-            </button>
-
-            {/* Event */}
-            <button
-              onClick={handleEventClick}
-              className="w-10 h-10 bg-[#202020] rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors"
-            >
-              <Calendar className="w-5 h-5 text-white" />
-            </button>
-
-            {/* Mail */}
-            <button
-              onClick={handleMailClick}
-              className="w-10 h-10 bg-[#202020] rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors"
-            >
-              <Mail className="w-5 h-5 text-white" />
-            </button>
-
-            {/* Trailer */}
-            <button
-              onClick={handleTrailerClick}
-              className="w-10 h-10 bg-[#202020] rounded-full flex items-center justify-center hover:bg-gray-700 transition-colors"
-            >
-              <Video className="w-5 h-5 text-white" />
-            </button>
-          </div>
-        </div>
-      </div>
+      <LeftSidebar
+        onPlayClick={handlePlayClick}
+        onNewsClick={handleNewsClick}
+        onEventClick={handleEventClick}
+        onMailClick={handleMailClick}
+        onTrailerClick={handleTrailerClick}
+        activeSection="news"
+      />
 
       {/* Right Sidebar */}
-      <div className="absolute right-0 top-0 w-24 h-full bg-white/10 backdrop-blur-md">
-        {/* User Profile */}
-        <div className="absolute top-5 right-4">
-          <button
-            onClick={handleUserClick}
-            className="w-[60px] h-[60px] bg-[#ffce00] rounded-full flex items-center justify-center hover:bg-yellow-500 transition-colors"
-          >
-            <User className="w-7 h-7 text-black" />
-          </button>
-        </div>
-
-        {/* Power Button */}
-        <div className="absolute bottom-20 right-4">
-          <button
-            onClick={handlePowerClick}
-            className="w-[50px] h-[50px] bg-black rounded-full flex items-center justify-center hover:bg-gray-800 transition-colors"
-          >
-            <Power className="w-6 h-6 text-white" />
-          </button>
-        </div>
-      </div>
+      <RightSidebar
+        onUserClick={handleUserClick}
+        onXIconClick={handleXIconClick}
+        onYouTubeClick={handleYouTubeClick}
+        onCustomerClick={handleCustomerClick}
+        onPowerClick={handlePowerClick}
+      />
 
       {/* Main Content Area */}
-      <div className="absolute left-32 right-32 top-0 h-full flex flex-col">
-        {/* Header Section */}
-        <div className="flex items-center justify-between pt-8 mb-8">
-          {/* Logo */}
-          <div className="w-[120px] h-[48px]">
-            <Image
-              src="/images/logo.png"
-              alt="Drive Nation Logo"
-              width={120}
-              height={48}
-              className="w-full h-full"
-            />
+      <div className="absolute left-24 md:left-28 lg:left-28 right-24 md:right-28 lg:right-28 top-0 h-full flex flex-col overflow-y-auto custom-scrollbar">
+        {/* Account Info - Top Right */}
+        <div className="flex items-center justify-end gap-2 md:gap-4 pt-8 mb-8 px-4">
+          <div className="text-white text-right">
+            <div className="text-sm md:text-lg font-black tracking-wide">ACCOUNT WITH THE USERNAME</div>
+            <div className="text-xs font-medium opacity-80">TIME PLAY TODAY</div>
           </div>
-
-          {/* Account Info */}
-          <div className="flex items-center gap-4">
-            <div className="text-white">
-              <div className="text-lg font-bold">ACCOUNT WITH THE USERNAME</div>
-              <div className="text-xs">TIME PLAY TODAY</div>
-            </div>
-            <div className="w-[45px] h-[45px] bg-black rounded-full flex items-center justify-center">
-              <div className="w-5 h-5 bg-gray-300"></div>
-            </div>
+          <div className="w-[35px] h-[35px] md:w-[45px] md:h-[45px] bg-black rounded-full flex items-center justify-center border border-white/20">
+            <User className="w-4 h-4 md:w-5 md:h-5 text-white" />
           </div>
         </div>
 
         {/* NEWS Title */}
-        <div className="mb-8">
-          <h1 className="text-white font-black text-8xl leading-[130px]">
+        <div className="mb-8 px-4">
+          <h1 className="text-white font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight tracking-wider text-shadow-lg">
             NEWS
           </h1>
         </div>
 
         {/* News Content Grid */}
-        <div className="flex-1 grid grid-cols-2 gap-6">
+        <div className="flex-1 grid grid-cols-1 xl:grid-cols-2 gap-4 md:gap-6 pb-8 px-4">
           {/* Left Column */}
           <div className="space-y-6">
-            {/* Featured News Article */}
-            <div 
-              className="bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] p-6 cursor-pointer hover:bg-opacity-30 transition-all duration-200"
+            {/* Featured News Article - Large horizontal card */}
+            <Card 
+              variant="news"
+              className="p-6 cursor-pointer card-hover"
               onClick={() => onNewsItemClick('featured')}
             >
-              <div className="h-[215px] bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] mb-4"></div>
-              <h3 className="text-white text-lg font-bold mb-2">Featured News Article</h3>
-              <p className="text-white text-sm opacity-80">
+              <div className="h-[215px] bg-gray-300/20 border border-gray-400/50 rounded-[20px] mb-4 flex items-center justify-center">
+                <div className="text-white/50 text-sm">Featured Image Placeholder</div>
+              </div>
+              <h3 className="text-white text-lg font-black mb-2 tracking-wide">Featured News Article</h3>
+              <p className="text-white text-sm opacity-80 leading-relaxed">
                 Latest updates and announcements about Drive Nation
               </p>
-            </div>
+            </Card>
 
-            {/* Small News Items */}
-            <div className="grid grid-cols-3 gap-4">
+            {/* Small News Items - 3 horizontal cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {[1, 2, 3].map((item) => (
-                <div 
+                <Card 
                   key={item}
-                  className="bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] p-4 cursor-pointer hover:bg-opacity-30 transition-all duration-200"
+                  variant="news"
+                  className="p-4 cursor-pointer card-hover"
                   onClick={() => onNewsItemClick(`small-${item}`)}
                 >
-                  <div className="w-[179px] h-[179px] bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] mb-3"></div>
-                  <h4 className="text-white text-sm font-semibold">News Item {item}</h4>
-                </div>
+                  <div className="w-full h-[179px] bg-gray-300/20 border border-gray-400/50 rounded-[20px] mb-3 flex items-center justify-center">
+                    <div className="text-white/50 text-xs">Image {item}</div>
+                  </div>
+                  <h4 className="text-white text-sm font-black tracking-wide">News Item {item}</h4>
+                </Card>
               ))}
             </div>
           </div>
 
           {/* Right Column */}
           <div className="space-y-6">
-            {/* Large News Article */}
-            <div 
-              className="bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] p-6 cursor-pointer hover:bg-opacity-30 transition-all duration-200"
+            {/* Large News Article - Tall vertical card */}
+            <Card 
+              variant="news"
+              className="p-6 cursor-pointer card-hover"
               onClick={() => onNewsItemClick('large')}
             >
-              <div className="h-[223px] bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] mb-4"></div>
-              <h3 className="text-white text-lg font-bold mb-2">Major News Update</h3>
-              <p className="text-white text-sm opacity-80">
+              <div className="h-[223px] bg-gray-300/20 border border-gray-400/50 rounded-[20px] mb-4 flex items-center justify-center">
+                <div className="text-white/50 text-sm">Major Update Image</div>
+              </div>
+              <h3 className="text-white text-lg font-black mb-2 tracking-wide">Major News Update</h3>
+              <p className="text-white text-sm opacity-80 leading-relaxed">
                 Important information about upcoming features and events
               </p>
-            </div>
+            </Card>
 
-            {/* Side News Items */}
-            <div className="flex gap-4">
-              <div 
-                className="flex-1 bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] p-4 cursor-pointer hover:bg-opacity-30 transition-all duration-200"
+            {/* Side News Items - 2 horizontal cards */}
+            <div className="flex flex-col xl:flex-row gap-4">
+              <Card 
+                variant="news"
+                className="flex-1 p-4 cursor-pointer card-hover"
                 onClick={() => onNewsItemClick('side-1')}
               >
-                <div className="h-[208px] bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] mb-3"></div>
-                <h4 className="text-white text-sm font-semibold">Side News 1</h4>
-              </div>
-              <div 
-                className="w-[179px] h-[179px] bg-gray-300 bg-opacity-20 border border-gray-400 rounded-[20px] cursor-pointer hover:bg-opacity-30 transition-all duration-200"
-                onClick={() => onNewsItemClick('side-2')}
-              ></div>
+                <div className="h-[208px] bg-gray-300/20 border border-gray-400/50 rounded-[20px] mb-3 flex items-center justify-center">
+                  <div className="text-white/50 text-xs">Side News 1</div>
+                </div>
+                <h4 className="text-white text-sm font-black tracking-wide">Side News 1</h4>
+              </Card>
+                              <Card 
+                  variant="news"
+                  className="w-full xl:w-[179px] h-[179px] cursor-pointer card-hover"
+                  onClick={() => onNewsItemClick('side-2')}
+                >
+                <div className="w-full h-full bg-gray-300/20 border border-gray-400/50 rounded-[20px] flex items-center justify-center">
+                  <div className="text-white/50 text-xs">Side News 2</div>
+                </div>
+              </Card>
             </div>
           </div>
         </div>

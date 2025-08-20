@@ -2,6 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Button from './ui/Button';
+import Card from './ui/Card';
 
 interface GameModeCardProps {
   title: string;
@@ -10,14 +12,15 @@ interface GameModeCardProps {
 
 const GameModeCard: React.FC<GameModeCardProps> = ({ title, onClick }) => {
   return (
-    <div 
-      className="w-[450px] h-[650px] bg-gray-300 rounded-lg cursor-pointer hover:bg-gray-400 transition-colors duration-200 flex items-end justify-center pb-8"
+    <Card 
+      variant="game-mode"
+      className="w-[450px] h-[650px] cursor-pointer flex items-end justify-center pb-8"
       onClick={onClick}
     >
-      <h3 className="text-black font-black text-4xl leading-[54px] text-center max-w-[350px]">
+      <h3 className="text-black font-black text-4xl leading-[54px] text-center max-w-[350px] tracking-wide">
         {title}
       </h3>
-    </div>
+    </Card>
   );
 };
 
@@ -52,7 +55,7 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick
         {/* Header Section */}
         <div className="flex-1 flex items-center justify-center pt-20">
           <div className="text-center">
-            <h1 className="text-black font-black text-5xl leading-[54px] mb-4">
+            <h1 className="text-black font-black text-5xl leading-[54px] mb-4 tracking-wider">
               CHOSE MODE
             </h1>
             
@@ -77,10 +80,10 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick
         {/* Bottom Section with Dark Overlay */}
         <div className="bg-black h-[442px] flex items-center justify-center relative">
           <div className="text-center">
-            <h2 className="text-[#ffce00] font-black text-2xl leading-8 mb-4">
+            <h2 className="text-[#ffce00] font-black text-2xl leading-8 mb-4 tracking-wider">
               LET&apos;S DRIVE
             </h2>
-            <p className="text-white text-sm leading-5">
+            <p className="text-white text-sm leading-5 font-medium">
               Drive Fast, Rule the Streets!
             </p>
           </div>
@@ -88,20 +91,24 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick
 
         {/* Navigation Elements */}
         <div className="absolute top-20 left-8">
-          <div className="bg-black bg-opacity-10 rounded-sm p-2">
+          <div className="bg-black/10 backdrop-blur-sm rounded-lg p-3">
             <div className="flex items-center gap-4">
-              <button
+              <Button
                 onClick={handleTabClick}
-                className="bg-[#ffce00] bg-opacity-20 border border-[#ffce00] rounded px-2 py-1 text-[#ffce00] text-xs font-bold"
+                variant="outline"
+                size="sm"
+                className="bg-[#ffce00]/20 border-[#ffce00] text-[#ffce00] text-xs px-2 py-1"
               >
                 Tab
-              </button>
-              <button
+              </Button>
+              <Button
                 onClick={onBackClick}
-                className="text-white text-2xl font-bold"
+                variant="ghost"
+                size="sm"
+                className="text-white text-2xl font-black px-0"
               >
                 BACK
-              </button>
+              </Button>
             </div>
           </div>
         </div>
