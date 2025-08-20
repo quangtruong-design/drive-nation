@@ -11,7 +11,7 @@ interface FaqCardProps {
 const FaqCard: React.FC<FaqCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[242px] h-[288px] cursor-pointer ${className}`}
+      className={`relative w-[190px] h-[230px] cursor-pointer ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}

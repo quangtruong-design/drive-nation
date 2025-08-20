@@ -11,7 +11,7 @@ interface GiftDropCardProps {
 const GiftDropCard: React.FC<GiftDropCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[351px] h-[376px] cursor-pointer ${className}`}
+      className={`relative w-[280px] h-[300px] cursor-pointer ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}

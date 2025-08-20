@@ -11,7 +11,7 @@ interface LetsDriveCardProps {
 const LetsDriveCard: React.FC<LetsDriveCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[753px] h-[376px] cursor-pointer ${className}`}
+      className={`relative w-[600px] h-[300px] cursor-pointer ${className}`}
       onClick={onClick}
     >
       {/* Main Container - Rectangle 22 */}

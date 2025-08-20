@@ -11,7 +11,7 @@ interface SettingsCardProps {
 const SettingsCard: React.FC<SettingsCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[238px] h-[100px] cursor-pointer ${className}`}
+      className={`relative w-[190px] h-[80px] cursor-pointer ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}

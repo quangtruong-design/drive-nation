@@ -11,11 +11,11 @@ interface AchievementCardProps {
 const AchievementCard: React.FC<AchievementCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[250px] h-[288px] cursor-pointer ${className}`}
+      className={`relative w-[190px] h-[230px] cursor-pointer ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}
-      <div className="absolute inset-0 top-0 bg-[#65B9FF] rounded-[10px] overflow-hidden">
+      <div className="absolute inset-0 bg-[#65B9FF] rounded-[10px] overflow-hidden">
         
         {/* Achievement Icon - Higher Position */}
         <div className="absolute top-8 left-1/2 transform -translate-x-1/2">
