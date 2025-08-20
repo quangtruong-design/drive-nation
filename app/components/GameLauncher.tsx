@@ -6,10 +6,11 @@ import LauncherPlay from './LauncherPlay';
 import LauncherNews from './LauncherNews';
 import LauncherEvents from './LauncherEvents';
 import LauncherMail from './LauncherMail';
+import LauncherTrailer from './LauncherTrailer';
 import GameArea from './GameArea';
 import Tutorial from './Tutorial';
 
-type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'mail' | 'game-area' | 'tutorial';
+type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'mail' | 'trailer' | 'game-area' | 'tutorial';
 
 const GameLauncher: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('launcher');
@@ -42,6 +43,10 @@ const GameLauncher: React.FC = () => {
 
   const handleMailClick = () => {
     setCurrentScreen('mail');
+  };
+
+  const handleTrailerClick = () => {
+    setCurrentScreen('trailer');
   };
 
   const handleTutorialComplete = () => {
@@ -94,6 +99,7 @@ const GameLauncher: React.FC = () => {
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
           onMailClick={handleMailClick}
+          onTrailerClick={handleTrailerClick}
           onPlayClick={handlePlayClick}
           currentScreen={currentScreen}
         />
@@ -106,6 +112,7 @@ const GameLauncher: React.FC = () => {
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
           onMailClick={handleMailClick}
+          onTrailerClick={handleTrailerClick}
           currentScreen={currentScreen}
         />
       )}
@@ -117,6 +124,7 @@ const GameLauncher: React.FC = () => {
           onGoToLauncher={() => setCurrentScreen('launcher')}
           onGoToGameModes={handleDriveClick}
           onMailClick={handleMailClick}
+          onTrailerClick={handleTrailerClick}
           currentScreen={currentScreen}
         />
       )}
@@ -127,6 +135,7 @@ const GameLauncher: React.FC = () => {
           onGoToLauncher={() => setCurrentScreen('launcher')}
           onGoToGameModes={handleDriveClick}
           onMailClick={handleMailClick}
+          onTrailerClick={handleTrailerClick}
           currentScreen={currentScreen}
         />
       )}
@@ -137,6 +146,17 @@ const GameLauncher: React.FC = () => {
           onGoToGameModes={handleGoToGameModes}
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
+          currentScreen={currentScreen}
+        />
+      )}
+
+      {currentScreen === 'trailer' && (
+        <LauncherTrailer
+          onGoToLauncher={handleGoToLauncher}
+          onGoToGameModes={handleGoToGameModes}
+          onNewsClick={handleNewsClick}
+          onEventsClick={handleEventsClick}
+          onMailClick={handleMailClick}
           currentScreen={currentScreen}
         />
       )}

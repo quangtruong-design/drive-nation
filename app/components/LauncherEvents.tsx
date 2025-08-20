@@ -11,6 +11,7 @@ interface LauncherEventsProps {
   onGoToLauncher: () => void;
   onGoToGameModes: () => void;
   onMailClick: () => void;
+  onTrailerClick: () => void;
   currentScreen: string;
 }
 
@@ -19,6 +20,7 @@ const LauncherEvents: React.FC<LauncherEventsProps> = ({
   onGoToLauncher,
   onGoToGameModes,
   onMailClick,
+  onTrailerClick,
   currentScreen
 }) => {
   const handlePlayClick = () => {
@@ -77,7 +79,8 @@ const LauncherEvents: React.FC<LauncherEventsProps> = ({
         onNewsClick={onBackToNews}
         onEventClick={onBackToNews}
         onMailClick={onMailClick}
-        onTrailerClick={handleTrailerClick}
+        onTrailerClick={onTrailerClick}
+        onLogoClick={onGoToLauncher}
       />
 
       {/* Right Sidebar */}

@@ -11,7 +11,9 @@ interface LauncherPlayProps {
   onNewsClick: () => void;
   onEventsClick: () => void;
   onMailClick: () => void;
+  onTrailerClick: () => void;
   onPlayClick: () => void;
+  onGoToLauncher: () => void;
   currentScreen: string;
 }
 
@@ -20,7 +22,9 @@ const LauncherPlay: React.FC<LauncherPlayProps> = ({
   onNewsClick,
   onEventsClick,
   onMailClick,
+  onTrailerClick,
   onPlayClick,
+  onGoToLauncher,
   currentScreen
 }) => {
   const handlePlayClick = () => {
@@ -82,7 +86,8 @@ const LauncherPlay: React.FC<LauncherPlayProps> = ({
         onNewsClick={onNewsClick}
         onEventClick={onEventsClick}
         onMailClick={onMailClick}
-        onTrailerClick={handleTrailerClick}
+        onTrailerClick={onTrailerClick}
+        onLogoClick={onGoToLauncher}
       />
 
       {/* Right Sidebar */}

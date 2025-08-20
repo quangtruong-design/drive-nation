@@ -147,6 +147,7 @@ We'll keep you updated on our progress and will notify you as soon as the server
         onEventClick={handleEventClick}
         onMailClick={handleMailClick}
         onTrailerClick={handleTrailerClick}
+        onLogoClick={onGoToLauncher}
       />
 
       {/* Right Sidebar */}

@@ -33,6 +33,8 @@ interface LetsDriveUIProps {
   onNewsClick: () => void;
   onEventsClick: () => void;
   onMailClick: () => void;
+  onTrailerClick: () => void;
+  onGoToLauncher: () => void;
   currentScreen: string;
 }
 
@@ -42,6 +44,8 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
   onNewsClick, 
   onEventsClick, 
   onMailClick,
+  onTrailerClick,
+  onGoToLauncher,
   currentScreen 
 }) => {
   const handlePlayClick = () => {
@@ -102,7 +106,8 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
         onNewsClick={onNewsClick}
         onEventClick={onEventsClick}
         onMailClick={onMailClick}
-        onTrailerClick={handleTrailerClick}
+        onTrailerClick={onTrailerClick}
+        onLogoClick={onGoToLauncher}
       />
 
       {/* Right Sidebar */}

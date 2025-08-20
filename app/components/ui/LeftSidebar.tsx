@@ -12,6 +12,7 @@ interface LeftSidebarProps {
   onEventClick: () => void;
   onMailClick: () => void;
   onTrailerClick: () => void;
+  onLogoClick?: () => void;
 }
 
 const LeftSidebar: React.FC<LeftSidebarProps> = ({
@@ -20,6 +21,7 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
   onEventClick,
   onMailClick,
   onTrailerClick,
+  onLogoClick,
   activeSection = 'launcher'
 }) => {
   return (
@@ -29,7 +31,10 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
       
       {/* Logo in top left */}
       <div className="absolute top-6 left-2 md:left-4">
-        <div className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center relative">
+        <button
+          onClick={onLogoClick}
+          className="w-10 h-10 md:w-12 md:h-12 flex items-center justify-center relative hover:opacity-80 transition-opacity cursor-pointer"
+        >
           <Image
             src="/images/Drive-Nation-logo.svg"
             alt="Drive Nation Logo"
@@ -37,7 +42,7 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
             height={28}
             className="w-full h-full"
           />
-        </div>
+        </button>
       </div>
 
       {/* Main Play Button */}
