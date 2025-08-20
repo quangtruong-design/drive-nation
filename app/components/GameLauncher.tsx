@@ -41,13 +41,21 @@ const GameLauncher: React.FC = () => {
   return (
     <div className="w-full h-screen">
       {currentScreen === 'launcher' && (
-        <LauncherPlay onDriveClick={handleDriveClick} onNewsClick={handleNewsClick} />
+        <LauncherPlay 
+          onDriveClick={handleDriveClick} 
+          onNewsClick={handleNewsClick}
+          onEventsClick={handleEventsClick}
+          currentScreen={currentScreen}
+        />
       )}
       
       {currentScreen === 'game-modes' && (
         <LetsDriveUI 
           onGameModeSelect={handleGameModeSelect}
           onBackClick={handleBackClick}
+          onNewsClick={handleNewsClick}
+          onEventsClick={handleEventsClick}
+          currentScreen={currentScreen}
         />
       )}
       
@@ -55,12 +63,18 @@ const GameLauncher: React.FC = () => {
         <LauncherNews 
           onNewsItemClick={handleNewsItemClick}
           onGoToEvents={handleEventsClick}
+          onGoToLauncher={() => setCurrentScreen('launcher')}
+          onGoToGameModes={handleDriveClick}
+          currentScreen={currentScreen}
         />
       )}
 
       {currentScreen === 'events' && (
         <LauncherEvents 
           onBackToNews={handleNewsClick}
+          onGoToLauncher={() => setCurrentScreen('launcher')}
+          onGoToGameModes={handleDriveClick}
+          currentScreen={currentScreen}
         />
       )}
     </div>

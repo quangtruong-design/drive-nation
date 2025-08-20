@@ -2,8 +2,11 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { User } from 'lucide-react';
 import Button from './ui/Button';
 import Card from './ui/Card';
+import LeftSidebar from './ui/LeftSidebar';
+import RightSidebar from './ui/RightSidebar';
 
 interface GameModeCardProps {
   title: string;
@@ -27,35 +30,105 @@ const GameModeCard: React.FC<GameModeCardProps> = ({ title, onClick }) => {
 interface LetsDriveUIProps {
   onGameModeSelect: (mode: string) => void;
   onBackClick: () => void;
+  onNewsClick: () => void;
+  onEventsClick: () => void;
+  currentScreen: string;
 }
 
-const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick }) => {
-  const handleTabClick = () => {
-    console.log('Tab button clicked');
-    // Add your tab logic here
+const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ 
+  onGameModeSelect, 
+  onBackClick, 
+  onNewsClick, 
+  onEventsClick, 
+  currentScreen 
+}) => {
+  const handlePlayClick = () => {
+    // Already on game modes page
+    console.log('Already on game modes page');
+  };
+
+  const handleEventClick = () => {
+    onEventsClick();
+  };
+
+  const handleMailClick = () => {
+    console.log('Mail clicked on Game Modes');
+  };
+
+  const handleTrailerClick = () => {
+    console.log('Trailer clicked on Game Modes');
+  };
+
+  const handleUserClick = () => {
+    console.log('User clicked on Game Modes');
+  };
+
+  const handleXIconClick = () => {
+    console.log('X Icon clicked on Game Modes');
+  };
+
+  const handleYouTubeClick = () => {
+    console.log('YouTube clicked on Game Modes');
+  };
+
+  const handleCustomerClick = () => {
+    console.log('Customer clicked on Game Modes');
+  };
+
+  const handlePowerClick = () => {
+    console.log('Power clicked on Game Modes');
   };
 
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="relative w-full h-screen bg-black overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
           src="/images/banner.png"
           alt="Drive Nation Banner"
           fill
-          className="object-cover"
+          className="object-cover brightness-50"
           priority
         />
-        {/* Semi-transparent overlay */}
-        <div className="absolute inset-0 bg-gray-500 bg-opacity-50"></div>
+        <div className="absolute inset-0 bg-black/30"></div>
       </div>
 
+      {/* Left Sidebar */}
+      <LeftSidebar
+        onPlayClick={handlePlayClick}
+        onNewsClick={onNewsClick}
+        onEventClick={handleEventClick}
+        onMailClick={handleMailClick}
+        onTrailerClick={handleTrailerClick}
+        activeSection="game-modes"
+      />
+
+      {/* Right Sidebar */}
+      <RightSidebar
+        onUserClick={handleUserClick}
+        onXIconClick={handleXIconClick}
+        onYouTubeClick={handleYouTubeClick}
+        onCustomerClick={handleCustomerClick}
+        onPowerClick={handlePowerClick}
+      />
+
       {/* Main Content */}
-      <div className="relative z-10 h-full flex flex-col">
+      <div className="absolute left-24 md:left-28 lg:left-28 right-24 md:right-28 lg:right-28 top-0 h-full flex flex-col">
+        {/* Account Info - Top Right */}
+        <div className="flex items-center justify-end gap-2 md:gap-4 pt-8 mb-8 px-4">
+          <div className="text-white text-right">
+            <div className="text-sm md:text-lg font-black tracking-wide">ACCOUNT WITH THE USERNAME</div>
+            <div className="text-xs font-medium opacity-80">TIME PLAY TODAY</div>
+          </div>
+          <div className="w-[35px] h-[35px] md:w-[45px] md:h-[45px] bg-black rounded-full flex items-center justify-center border border-white/20">
+            <User className="w-4 h-4 md:w-5 md:h-5 text-white" />
+          </div>
+        </div>
+
         {/* Header Section */}
         <div className="flex-1 flex items-center justify-center pt-20">
           <div className="text-center">
-            <h1 className="text-black font-black text-5xl leading-[54px] mb-4 tracking-wider">
+            <h1 className="text-white font-black text-5xl leading-[54px] mb-4 tracking-wider">
               CHOSE MODE
             </h1>
             
@@ -94,7 +167,7 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick
           <div className="bg-black/10 backdrop-blur-sm rounded-lg p-3">
             <div className="flex items-center gap-4">
               <Button
-                onClick={handleTabClick}
+                onClick={() => console.log('Tab clicked')}
                 variant="outline"
                 size="sm"
                 className="bg-[#ffce00]/20 border-[#ffce00] text-[#ffce00] text-xs px-2 py-1"
@@ -111,11 +184,6 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({ onGameModeSelect, onBackClick
               </Button>
             </div>
           </div>
-        </div>
-
-        {/* Right side navigation indicator */}
-        <div className="absolute top-1/2 right-8 transform -translate-y-1/2">
-          <div className="w-[60px] h-[60px] bg-gray-300 rounded-full"></div>
         </div>
       </div>
     </div>

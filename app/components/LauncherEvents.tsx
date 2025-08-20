@@ -7,20 +7,58 @@ import RightSidebar from './ui/RightSidebar';
 import { User } from 'lucide-react';
 
 interface LauncherEventsProps {
-  onBackToNews?: () => void;
+  onBackToNews: () => void;
+  onGoToLauncher: () => void;
+  onGoToGameModes: () => void;
+  currentScreen: string;
 }
 
-const LauncherEvents: React.FC<LauncherEventsProps> = ({ onBackToNews }) => {
-  const handlePlayClick = () => {};
-  const handleNewsClick = () => { if (onBackToNews) onBackToNews(); };
-  const handleEventClick = () => {};
-  const handleMailClick = () => {};
-  const handleTrailerClick = () => {};
-  const handleUserClick = () => {};
-  const handleXIconClick = () => {};
-  const handleYouTubeClick = () => {};
-  const handleCustomerClick = () => {};
-  const handlePowerClick = () => {};
+const LauncherEvents: React.FC<LauncherEventsProps> = ({ 
+  onBackToNews, 
+  onGoToLauncher, 
+  onGoToGameModes, 
+  currentScreen 
+}) => {
+  const handlePlayClick = () => {
+    onGoToGameModes();
+  };
+
+  const handleNewsClick = () => {
+    onBackToNews();
+  };
+
+  const handleEventClick = () => {
+    // Already on events page
+    console.log('Already on events page');
+  };
+
+  const handleMailClick = () => {
+    console.log('Mail clicked on Events');
+  };
+
+  const handleTrailerClick = () => {
+    console.log('Trailer clicked on Events');
+  };
+
+  const handleUserClick = () => {
+    console.log('User clicked on Events');
+  };
+
+  const handleXIconClick = () => {
+    console.log('X Icon clicked on Events');
+  };
+
+  const handleYouTubeClick = () => {
+    console.log('YouTube clicked on Events');
+  };
+
+  const handleCustomerClick = () => {
+    console.log('Customer clicked on Events');
+  };
+
+  const handlePowerClick = () => {
+    console.log('Power clicked on Events');
+  };
 
   return (
     <div className="relative w-full h-screen bg-black overflow-hidden">

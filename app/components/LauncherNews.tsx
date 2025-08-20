@@ -9,57 +9,58 @@ import RightSidebar from './ui/RightSidebar';
 
 interface LauncherNewsProps {
   onNewsItemClick: (itemId: string) => void;
-  onGoToEvents?: () => void;
+  onGoToEvents: () => void;
+  onGoToLauncher: () => void;
+  onGoToGameModes: () => void;
+  currentScreen: string;
 }
 
-const LauncherNews: React.FC<LauncherNewsProps> = ({ onNewsItemClick, onGoToEvents }) => {
+const LauncherNews: React.FC<LauncherNewsProps> = ({ 
+  onNewsItemClick, 
+  onGoToEvents, 
+  onGoToLauncher, 
+  onGoToGameModes, 
+  currentScreen 
+}) => {
   const handlePlayClick = () => {
-    console.log('Play button clicked');
-    // Add your play logic here
+    onGoToGameModes();
   };
 
   const handleNewsClick = () => {
-    console.log('News clicked');
-    // Add your news logic here
+    // Already on news page
+    console.log('Already on news page');
   };
 
   const handleEventClick = () => {
-    if (onGoToEvents) onGoToEvents();
+    onGoToEvents();
   };
 
   const handleMailClick = () => {
-    console.log('Mail clicked');
-    // Add your mail logic here
+    console.log('Mail clicked on News');
   };
 
   const handleTrailerClick = () => {
-    console.log('Trailer clicked');
-    // Add your trailer logic here
+    console.log('Trailer clicked on News');
   };
 
   const handleUserClick = () => {
-    console.log('User clicked');
-    // Add your user logic here
-  };
-
-  const handlePowerClick = () => {
-    console.log('Power clicked');
-    // Add your power logic here
+    console.log('User clicked on News');
   };
 
   const handleXIconClick = () => {
-    console.log('X Icon clicked');
-    // Add your X icon logic here
+    console.log('X Icon clicked on News');
   };
 
   const handleYouTubeClick = () => {
-    console.log('YouTube clicked');
-    // Add your YouTube logic here
+    console.log('YouTube clicked on News');
   };
 
   const handleCustomerClick = () => {
-    console.log('Customer clicked');
-    // Add your customer logic here
+    console.log('Customer clicked on News');
+  };
+
+  const handlePowerClick = () => {
+    console.log('Power clicked on News');
   };
 
   return (
