@@ -11,7 +11,7 @@ interface AchievementCardProps {
 const AchievementCard: React.FC<AchievementCardProps> = ({ onClick, className = '' }) => {
   return (
     <div 
-      className={`relative w-[242px] h-[288px] cursor-pointer transition-transform duration-200 hover:scale-105 ${className}`}
+      className={`relative w-[242px] h-[288px] cursor-pointer transition-transform duration-200 hover:scale-105 -mt-15 ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}
