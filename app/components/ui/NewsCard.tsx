@@ -36,7 +36,7 @@ const NewsCard: React.FC<NewsCardProps> = ({ onClick, className = '' }) => {
 
   return (
     <div 
-      className={`relative w-[501px] h-[351px] cursor-pointer transition-transform duration-200 hover:scale-105 ${className}`}
+      className={`relative w-[501px] h-[351px] cursor-pointer ${className}`}
       onClick={onClick}
     >
       {/* Main Container */}

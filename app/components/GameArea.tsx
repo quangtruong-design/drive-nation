@@ -8,6 +8,9 @@ import GarageCard from './ui/GarageCard';
 import GiftDropCard from './ui/GiftDropCard';
 import NewsCard from './ui/NewsCard';
 import AchievementCard from './ui/AchievementCard';
+import FaqCard from './ui/FaqCard';
+import SettingsCard from './ui/SettingsCard';
+import TimeCard from './ui/TimeCard';
 
 interface GameAreaProps {
   onNewsClick: () => void;
@@ -121,32 +124,55 @@ const GameArea: React.FC<GameAreaProps> = ({
 
           {/* Main Game Area Container */}
           <div className="flex-1 flex flex-col gap-6 mb-8">
-            {/* Cards Row */}
-            <div className="flex items-center justify-center gap-6">
-              <GarageCard 
-                onClick={() => console.log('Garage clicked!')}
-                className="w-[351px] h-[376px]"
-              />
-              <LetsDriveCard 
-                onClick={() => console.log('Let&apos;s Drive clicked!')}
-                className="w-[753px] h-[376px]"
-              />
-              <GiftDropCard 
-                onClick={() => console.log('Gift Drop clicked!')}
-                className="w-[351px] h-[376px]"
-              />
-            </div>
-
-            {/* Second Row - News and Achievement Cards */}
-            <div className="flex items-center justify-center gap-6">
-              <NewsCard 
-                onClick={() => console.log('News clicked!')}
-                className="w-[501px] h-[351px]"
-              />
-              <AchievementCard 
-                onClick={() => console.log('Achievement clicked!')}
-                className="w-[242px] h-[288px]"
-              />
+            {/* Cards Layout: 3 columns with stacked items */}
+            <div className="flex items-start justify-center gap-1">
+              {/* Left Column */}
+              <div className="flex flex-col gap-1 w-[351px]">
+                <GarageCard 
+                  onClick={() => console.log('Garage clicked!')}
+                  className="w-[351px] h-[376px]"
+                />
+                <div className="flex justify-end">
+                  <FaqCard 
+                    onClick={() => console.log('FAQ clicked!')}
+                    className="w-[242px] h-[288px]"
+                  />
+                </div>
+              </div>
+              {/* Middle Column */}
+              <div className="flex flex-col gap-1 w-[753px]">
+                <LetsDriveCard 
+                  onClick={() => console.log('Let\'s Drive clicked!')}
+                  className="w-[753px] h-[376px]"
+                />
+                <div className="flex gap-1">
+                  <NewsCard 
+                    onClick={() => console.log('News clicked!')}
+                    className="w-[501px] h-[351px]"
+                  />
+                  <AchievementCard 
+                    onClick={() => console.log('Achievement clicked!')}
+                    className="w-[242px] h-[288px]"
+                  />
+                </div>
+              </div>
+              {/* Right Column */}
+              <div className="flex flex-col gap-1">
+                <GiftDropCard 
+                  onClick={() => console.log('Gift Drop clicked!')}
+                  className="w-[351px] h-[376px]"
+                />
+                <div className="flex flex-col gap-1">
+                  <SettingsCard 
+                    onClick={() => console.log('Settings clicked!')}
+                    className="w-[238px] h-[100px]"
+                  />
+                  <TimeCard 
+                    onClick={() => console.log('Time clicked!')}
+                    className="w-[238px] h-[100px]"
+                  />
+                </div>
+              </div>
             </div>
 
             {/* Right Column - Game Controls and Info */}
