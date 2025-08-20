@@ -91,6 +91,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
         onMailClick={onMailClick}
         onTrailerClick={onTrailerClick}
         onLogoClick={onGoToLauncher}
+        onPlayButtonClick={onGoToGameModes}
       />
 
       {/* Right Sidebar */}

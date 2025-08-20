@@ -81,6 +81,7 @@ const LauncherTrailer: React.FC<LauncherTrailerProps> = ({
         onMailClick={handleMailClick}
         onTrailerClick={handleTrailerClick}
         onLogoClick={onGoToLauncher}
+        onPlayButtonClick={onGoToGameModes}
       />
 
       {/* Right Sidebar */}

@@ -88,6 +88,7 @@ const LauncherPlay: React.FC<LauncherPlayProps> = ({
         onMailClick={onMailClick}
         onTrailerClick={onTrailerClick}
         onLogoClick={onGoToLauncher}
+        onPlayButtonClick={onDriveClick}
       />
 
       {/* Right Sidebar */}

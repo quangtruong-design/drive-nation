@@ -148,6 +148,7 @@ We'll keep you updated on our progress and will notify you as soon as the server
         onMailClick={handleMailClick}
         onTrailerClick={handleTrailerClick}
         onLogoClick={onGoToLauncher}
+        onPlayButtonClick={onGoToGameModes}
       />
 
       {/* Right Sidebar */}

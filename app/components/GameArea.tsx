@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import StatsCard from './ui/StatsCard';
 import BackButton from './ui/BackButton';
@@ -19,6 +19,7 @@ interface GameAreaProps {
   onEventsClick: () => void;
   onGoToLauncher: () => void;
   onGoToGameModes: () => void;
+  onGoToLetsDrive: () => void;
   currentScreen: string;
   showTutorial?: boolean;
   tutorialStep?: number;
@@ -33,6 +34,7 @@ const GameArea: React.FC<GameAreaProps> = ({
   onEventsClick,
   onGoToLauncher,
   onGoToGameModes,
+  onGoToLetsDrive,
   currentScreen,
   showTutorial = false,
   tutorialStep = 1,
@@ -44,6 +46,24 @@ const GameArea: React.FC<GameAreaProps> = ({
   const handleBackClick = () => {
     onGoToGameModes();
   };
+
+  const handleLetsDriveClick = () => {
+    onGoToLetsDrive();
+  };
+
+  // Handle Esc key press
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onGoToLauncher();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onGoToLauncher]);
 
   return (
     <div className="relative w-full h-screen bg-black overflow-y-auto no-scrollbar z-30">
@@ -85,7 +105,7 @@ const GameArea: React.FC<GameAreaProps> = ({
           {/* Middle Column */}
           <div className="flex flex-col gap-4 w-[600px]">
             <LetsDriveCard 
-              onClick={() => console.log('Let\'s Drive clicked!')}
+              onClick={handleLetsDriveClick}
               className="w-[600px] h-[300px]"
               data-tutorial-target="lets-drive-card"
             />

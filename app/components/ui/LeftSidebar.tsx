@@ -6,13 +6,14 @@ import { Play, Newspaper, Calendar, Mail, Video } from 'lucide-react';
 import Button from './Button';
 
 interface LeftSidebarProps {
-  activeSection: 'launcher' | 'game-modes' | 'game-area' | 'news' | 'event' | 'mail' | 'trailer';
+  activeSection: 'launcher' | 'game-modes' | 'lets-drive' | 'game-area' | 'news' | 'event' | 'mail' | 'trailer';
   onPlayClick: () => void;
   onNewsClick: () => void;
   onEventClick: () => void;
   onMailClick: () => void;
   onTrailerClick: () => void;
   onLogoClick?: () => void;
+  onPlayButtonClick?: () => void;
 }
 
 const LeftSidebar: React.FC<LeftSidebarProps> = ({
@@ -22,6 +23,7 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
   onMailClick,
   onTrailerClick,
   onLogoClick,
+  onPlayButtonClick,
   activeSection = 'launcher'
 }) => {
   return (
@@ -48,7 +50,7 @@ const LeftSidebar: React.FC<LeftSidebarProps> = ({
       {/* Main Play Button */}
       <div className="absolute top-1/2 left-2 md:left-4 transform -translate-y-1/2">
         <Button
-          onClick={onPlayClick}
+          onClick={onPlayButtonClick || onPlayClick}
           variant="primary"
           size="sm"
           className="w-[45px] h-[45px] md:w-[50px] md:h-[50px] rounded-full p-0 border border-white/20"

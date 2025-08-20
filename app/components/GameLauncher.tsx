@@ -10,7 +10,7 @@ import LauncherTrailer from './LauncherTrailer';
 import GameArea from './GameArea';
 import Tutorial from './Tutorial';
 
-type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'mail' | 'trailer' | 'game-area' | 'tutorial';
+type ScreenType = 'launcher' | 'game-modes' | 'lets-drive' | 'news' | 'events' | 'mail' | 'trailer' | 'game-area' | 'tutorial';
 
 const GameLauncher: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('launcher');
@@ -91,6 +91,10 @@ const GameLauncher: React.FC = () => {
     setCurrentScreen('game-modes');
   };
 
+  const handleGoToLetsDrive = () => {
+    setCurrentScreen('lets-drive');
+  };
+
   return (
     <div className="w-full h-screen">
       {currentScreen === 'launcher' && (
@@ -101,6 +105,7 @@ const GameLauncher: React.FC = () => {
           onMailClick={handleMailClick}
           onTrailerClick={handleTrailerClick}
           onPlayClick={handlePlayClick}
+          onGoToLauncher={handleGoToLauncher}
           currentScreen={currentScreen}
         />
       )}
@@ -113,6 +118,20 @@ const GameLauncher: React.FC = () => {
           onEventsClick={handleEventsClick}
           onMailClick={handleMailClick}
           onTrailerClick={handleTrailerClick}
+          onGoToLauncher={handleGoToLauncher}
+          currentScreen={currentScreen}
+        />
+      )}
+      
+      {currentScreen === 'lets-drive' && (
+        <LetsDriveUI 
+          onGameModeSelect={handleGameModeSelect}
+          onBackClick={() => setCurrentScreen('game-area')}
+          onNewsClick={handleNewsClick}
+          onEventsClick={handleEventsClick}
+          onMailClick={handleMailClick}
+          onTrailerClick={handleTrailerClick}
+          onGoToLauncher={handleGoToLauncher}
           currentScreen={currentScreen}
         />
       )}
@@ -167,6 +186,7 @@ const GameLauncher: React.FC = () => {
           onEventsClick={handleEventsClick}
           onGoToLauncher={handleGoToLauncher}
           onGoToGameModes={handleGoToGameModes}
+          onGoToLetsDrive={handleGoToLetsDrive}
           currentScreen={currentScreen}
           showTutorial={showTutorial}
           tutorialStep={tutorialStep}
