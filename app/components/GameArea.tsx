@@ -6,6 +6,8 @@ import { User } from 'lucide-react';
 import LetsDriveCard from './ui/LetsDriveCard';
 import GarageCard from './ui/GarageCard';
 import GiftDropCard from './ui/GiftDropCard';
+import NewsCard from './ui/NewsCard';
+import AchievementCard from './ui/AchievementCard';
 
 interface GameAreaProps {
   onNewsClick: () => void;
@@ -132,6 +134,18 @@ const GameArea: React.FC<GameAreaProps> = ({
               <GiftDropCard 
                 onClick={() => console.log('Gift Drop clicked!')}
                 className="w-[351px] h-[376px]"
+              />
+            </div>
+
+            {/* Second Row - News and Achievement Cards */}
+            <div className="flex items-center justify-center gap-6">
+              <NewsCard 
+                onClick={() => console.log('News clicked!')}
+                className="w-[501px] h-[351px]"
+              />
+              <AchievementCard 
+                onClick={() => console.log('Achievement clicked!')}
+                className="w-[242px] h-[288px]"
               />
             </div>
 
