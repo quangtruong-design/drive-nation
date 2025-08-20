@@ -5,10 +5,11 @@ import LetsDriveUI from './LetsDriveUI';
 import LauncherPlay from './LauncherPlay';
 import LauncherNews from './LauncherNews';
 import LauncherEvents from './LauncherEvents';
+import LauncherMail from './LauncherMail';
 import GameArea from './GameArea';
 import Tutorial from './Tutorial';
 
-type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'game-area' | 'tutorial';
+type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'mail' | 'game-area' | 'tutorial';
 
 const GameLauncher: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('launcher');
@@ -37,6 +38,10 @@ const GameLauncher: React.FC = () => {
 
   const handleEventsClick = () => {
     setCurrentScreen('events');
+  };
+
+  const handleMailClick = () => {
+    setCurrentScreen('mail');
   };
 
   const handleTutorialComplete = () => {
@@ -88,6 +93,7 @@ const GameLauncher: React.FC = () => {
           onDriveClick={handleDriveClick} 
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
+          onMailClick={handleMailClick}
           onPlayClick={handlePlayClick}
           currentScreen={currentScreen}
         />
@@ -99,6 +105,7 @@ const GameLauncher: React.FC = () => {
           onBackClick={handleBackClick}
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
+          onMailClick={handleMailClick}
           currentScreen={currentScreen}
         />
       )}
@@ -109,6 +116,7 @@ const GameLauncher: React.FC = () => {
           onGoToEvents={handleEventsClick}
           onGoToLauncher={() => setCurrentScreen('launcher')}
           onGoToGameModes={handleDriveClick}
+          onMailClick={handleMailClick}
           currentScreen={currentScreen}
         />
       )}
@@ -118,6 +126,17 @@ const GameLauncher: React.FC = () => {
           onBackToNews={handleNewsClick}
           onGoToLauncher={() => setCurrentScreen('launcher')}
           onGoToGameModes={handleDriveClick}
+          onMailClick={handleMailClick}
+          currentScreen={currentScreen}
+        />
+      )}
+
+      {currentScreen === 'mail' && (
+        <LauncherMail
+          onGoToLauncher={handleGoToLauncher}
+          onGoToGameModes={handleGoToGameModes}
+          onNewsClick={handleNewsClick}
+          onEventsClick={handleEventsClick}
           currentScreen={currentScreen}
         />
       )}

@@ -32,6 +32,7 @@ interface LetsDriveUIProps {
   onBackClick: () => void;
   onNewsClick: () => void;
   onEventsClick: () => void;
+  onMailClick: () => void;
   currentScreen: string;
 }
 
@@ -40,6 +41,7 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
   onBackClick, 
   onNewsClick, 
   onEventsClick, 
+  onMailClick,
   currentScreen 
 }) => {
   const handlePlayClick = () => {
@@ -95,12 +97,12 @@ const LetsDriveUI: React.FC<LetsDriveUIProps> = ({
 
       {/* Left Sidebar */}
       <LeftSidebar
+        activeSection="game-modes"
         onPlayClick={handlePlayClick}
         onNewsClick={onNewsClick}
-        onEventClick={handleEventClick}
-        onMailClick={handleMailClick}
+        onEventClick={onEventsClick}
+        onMailClick={onMailClick}
         onTrailerClick={handleTrailerClick}
-        activeSection="game-modes"
       />
 
       {/* Right Sidebar */}

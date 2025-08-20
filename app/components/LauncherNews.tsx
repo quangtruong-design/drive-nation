@@ -12,15 +12,17 @@ interface LauncherNewsProps {
   onGoToEvents: () => void;
   onGoToLauncher: () => void;
   onGoToGameModes: () => void;
+  onMailClick: () => void;
   currentScreen: string;
 }
 
-const LauncherNews: React.FC<LauncherNewsProps> = ({ 
-  onNewsItemClick, 
-  onGoToEvents, 
-  onGoToLauncher, 
-  onGoToGameModes, 
-  currentScreen 
+const LauncherNews: React.FC<LauncherNewsProps> = ({
+  onNewsItemClick,
+  onGoToEvents,
+  onGoToLauncher,
+  onGoToGameModes,
+  onMailClick,
+  currentScreen
 }) => {
   const handlePlayClick = () => {
     onGoToGameModes();
@@ -80,12 +82,12 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
 
       {/* Left Sidebar */}
       <LeftSidebar
-        onPlayClick={handlePlayClick}
-        onNewsClick={handleNewsClick}
-        onEventClick={handleEventClick}
-        onMailClick={handleMailClick}
-        onTrailerClick={handleTrailerClick}
         activeSection="news"
+        onPlayClick={handlePlayClick}
+        onNewsClick={onGoToLauncher}
+        onEventClick={onGoToEvents}
+        onMailClick={onMailClick}
+        onTrailerClick={handleTrailerClick}
       />
 
       {/* Right Sidebar */}
@@ -122,7 +124,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
           {/* Left Column */}
           <div className="space-y-6">
             {/* Featured News Article - Large horizontal card */}
-            <Card 
+            <Card
               variant="news"
               className="p-6 cursor-pointer card-hover"
               onClick={() => onNewsItemClick('featured')}
@@ -139,7 +141,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
             {/* Small News Items - 3 horizontal cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
               {[1, 2, 3].map((item) => (
-                <Card 
+                <Card
                   key={item}
                   variant="news"
                   className="p-4 cursor-pointer card-hover"
@@ -157,7 +159,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
           {/* Right Column */}
           <div className="space-y-6">
             {/* Large News Article - Tall vertical card */}
-            <Card 
+            <Card
               variant="news"
               className="p-6 cursor-pointer card-hover"
               onClick={() => onNewsItemClick('large')}
@@ -173,7 +175,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
 
             {/* Side News Items - 2 horizontal cards (same height) */}
             <div className="flex flex-col xl:flex-row gap-4">
-              <Card 
+              <Card
                 variant="news"
                 className="flex-1 p-4 cursor-pointer card-hover min-h-[270px]"
                 onClick={() => onNewsItemClick('side-1')}
@@ -183,7 +185,7 @@ const LauncherNews: React.FC<LauncherNewsProps> = ({
                 </div>
                 <h4 className="text-white text-sm font-black tracking-wide">Side News 1</h4>
               </Card>
-              <Card 
+              <Card
                 variant="news"
                 className="flex-1 p-4 cursor-pointer card-hover min-h-[270px]"
                 onClick={() => onNewsItemClick('side-2')}
