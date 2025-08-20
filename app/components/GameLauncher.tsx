@@ -13,15 +13,18 @@ type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'game-area' | 
 const GameLauncher: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('launcher');
   const [showTutorial, setShowTutorial] = useState(false);
+  const [tutorialStep, setTutorialStep] = useState(1);
 
   const handleDriveClick = () => {
     setShowTutorial(true);
-    setCurrentScreen('tutorial');
+    setTutorialStep(1);
+    setCurrentScreen('game-area');
   };
 
   const handlePlayClick = () => {
     setShowTutorial(true);
-    setCurrentScreen('tutorial');
+    setTutorialStep(1);
+    setCurrentScreen('game-area');
   };
 
   const handleBackClick = () => {
@@ -46,15 +49,36 @@ const GameLauncher: React.FC = () => {
     setCurrentScreen('game-area');
   };
 
+  const handleTutorialNext = () => {
+    if (tutorialStep < 7) {
+      setTutorialStep(tutorialStep + 1);
+    } else {
+      handleTutorialComplete();
+    }
+  };
+
+  const handleTutorialPrevious = () => {
+    if (tutorialStep > 1) {
+      setTutorialStep(tutorialStep - 1);
+    }
+  };
+
   const handleNewsItemClick = (itemId: string) => {
-    console.log(`News item clicked: ${itemId}`);
     // Add your news item handling logic here
   };
 
-  const handleGameModeSelect = (mode: string) => {
-    console.log(`Starting game mode: ${mode}`);
+  const handleGameModeSelect = () => {
     setShowTutorial(true);
-    setCurrentScreen('tutorial');
+    setTutorialStep(1);
+    setCurrentScreen('game-area');
+  };
+
+  const handleGoToLauncher = () => {
+    setCurrentScreen('launcher');
+  };
+
+  const handleGoToGameModes = () => {
+    setCurrentScreen('game-modes');
   };
 
   return (
@@ -102,17 +126,15 @@ const GameLauncher: React.FC = () => {
         <GameArea
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
-          onGoToLauncher={() => setCurrentScreen('launcher')}
-          onGoToGameModes={handleDriveClick}
+          onGoToLauncher={handleGoToLauncher}
+          onGoToGameModes={handleGoToGameModes}
           currentScreen={currentScreen}
-        />
-      )}
-
-      {/* Tutorial Overlay */}
-      {showTutorial && (
-        <Tutorial
-          onComplete={handleTutorialComplete}
-          onSkip={handleTutorialSkip}
+          showTutorial={showTutorial}
+          tutorialStep={tutorialStep}
+          onTutorialComplete={handleTutorialComplete}
+          onTutorialSkip={handleTutorialSkip}
+          onTutorialNext={handleTutorialNext}
+          onTutorialPrevious={handleTutorialPrevious}
         />
       )}
     </div>

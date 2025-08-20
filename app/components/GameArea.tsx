@@ -12,6 +12,7 @@ import AchievementCard from './ui/AchievementCard';
 import FaqCard from './ui/FaqCard';
 import SettingsCard from './ui/SettingsCard';
 import TimeCard from './ui/TimeCard';
+import Tutorial from './Tutorial';
 
 interface GameAreaProps {
   onNewsClick: () => void;
@@ -19,6 +20,12 @@ interface GameAreaProps {
   onGoToLauncher: () => void;
   onGoToGameModes: () => void;
   currentScreen: string;
+  showTutorial?: boolean;
+  tutorialStep?: number;
+  onTutorialComplete?: () => void;
+  onTutorialSkip?: () => void;
+  onTutorialNext?: () => void;
+  onTutorialPrevious?: () => void;
 }
 
 const GameArea: React.FC<GameAreaProps> = ({
@@ -26,14 +33,20 @@ const GameArea: React.FC<GameAreaProps> = ({
   onEventsClick,
   onGoToLauncher,
   onGoToGameModes,
-  currentScreen
+  currentScreen,
+  showTutorial = false,
+  tutorialStep = 1,
+  onTutorialComplete,
+  onTutorialSkip,
+  onTutorialNext,
+  onTutorialPrevious
 }) => {
   const handleBackClick = () => {
     onGoToGameModes();
   };
 
   return (
-    <div className="relative w-full h-screen bg-black overflow-y-auto no-scrollbar">
+    <div className="relative w-full h-screen bg-black overflow-y-auto no-scrollbar z-30">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
@@ -59,11 +72,13 @@ const GameArea: React.FC<GameAreaProps> = ({
             <GarageCard 
               onClick={() => console.log('Garage clicked!')}
               className="w-[280px] h-[300px]"
+              data-tutorial-target="garage-card"
             />
             <div className="flex justify-end">
               <FaqCard 
                 onClick={() => console.log('FAQ clicked!')}
                 className="w-[190px] h-[230px]"
+                data-tutorial-target="faq-card"
               />
             </div>
           </div>
@@ -72,15 +87,18 @@ const GameArea: React.FC<GameAreaProps> = ({
             <LetsDriveCard 
               onClick={() => console.log('Let\'s Drive clicked!')}
               className="w-[600px] h-[300px]"
+              data-tutorial-target="lets-drive-card"
             />
             <div className="flex gap-4">
               <NewsCard 
                 onClick={() => console.log('News clicked!')}
                 className="w-[400px] h-[280px]"
+                data-tutorial-target="news-card"
               />
               <AchievementCard 
                 onClick={() => console.log('Achievement clicked!')}
                 className="w-[190px] h-[230px]"
+                data-tutorial-target="achievement-card"
               />
             </div>
           </div>
@@ -89,8 +107,9 @@ const GameArea: React.FC<GameAreaProps> = ({
             <GiftDropCard 
               onClick={() => console.log('Gift Drop clicked!')}
               className="w-[280px] h-[300px]"
+              data-tutorial-target="gift-drop-card"
             />
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4" data-tutorial-target="settings-time-cards">
               <SettingsCard 
                 onClick={() => console.log('Settings clicked!')}
                 className="w-[190px] h-[80px]"
@@ -108,6 +127,17 @@ const GameArea: React.FC<GameAreaProps> = ({
       <div className="absolute bottom-0 w-full h-20 flex items-center pl-8 pb-4">
         <BackButton onClick={handleBackClick} />
       </div>
+
+      {/* Tutorial Overlay */}
+      {showTutorial && (
+        <Tutorial
+          onComplete={onTutorialComplete || (() => {})}
+          onSkip={onTutorialSkip || (() => {})}
+          onNext={onTutorialNext || (() => {})}
+          onPrevious={onTutorialPrevious || (() => {})}
+          currentStep={tutorialStep}
+        />
+      )}
     </div>
   );
 };
