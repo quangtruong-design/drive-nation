@@ -5,14 +5,23 @@ import LetsDriveUI from './LetsDriveUI';
 import LauncherPlay from './LauncherPlay';
 import LauncherNews from './LauncherNews';
 import LauncherEvents from './LauncherEvents';
+import GameArea from './GameArea';
+import Tutorial from './Tutorial';
 
-type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events';
+type ScreenType = 'launcher' | 'game-modes' | 'news' | 'events' | 'game-area' | 'tutorial';
 
 const GameLauncher: React.FC = () => {
   const [currentScreen, setCurrentScreen] = useState<ScreenType>('launcher');
+  const [showTutorial, setShowTutorial] = useState(false);
 
   const handleDriveClick = () => {
-    setCurrentScreen('game-modes');
+    setShowTutorial(true);
+    setCurrentScreen('tutorial');
+  };
+
+  const handlePlayClick = () => {
+    setShowTutorial(true);
+    setCurrentScreen('tutorial');
   };
 
   const handleBackClick = () => {
@@ -27,6 +36,16 @@ const GameLauncher: React.FC = () => {
     setCurrentScreen('events');
   };
 
+  const handleTutorialComplete = () => {
+    setShowTutorial(false);
+    setCurrentScreen('game-area');
+  };
+
+  const handleTutorialSkip = () => {
+    setShowTutorial(false);
+    setCurrentScreen('game-area');
+  };
+
   const handleNewsItemClick = (itemId: string) => {
     console.log(`News item clicked: ${itemId}`);
     // Add your news item handling logic here
@@ -34,8 +53,8 @@ const GameLauncher: React.FC = () => {
 
   const handleGameModeSelect = (mode: string) => {
     console.log(`Starting game mode: ${mode}`);
-    // Add your game start logic here
-    // This could navigate to the actual game or show a loading screen
+    setShowTutorial(true);
+    setCurrentScreen('tutorial');
   };
 
   return (
@@ -45,6 +64,7 @@ const GameLauncher: React.FC = () => {
           onDriveClick={handleDriveClick} 
           onNewsClick={handleNewsClick}
           onEventsClick={handleEventsClick}
+          onPlayClick={handlePlayClick}
           currentScreen={currentScreen}
         />
       )}
@@ -75,6 +95,24 @@ const GameLauncher: React.FC = () => {
           onGoToLauncher={() => setCurrentScreen('launcher')}
           onGoToGameModes={handleDriveClick}
           currentScreen={currentScreen}
+        />
+      )}
+
+      {currentScreen === 'game-area' && (
+        <GameArea
+          onNewsClick={handleNewsClick}
+          onEventsClick={handleEventsClick}
+          onGoToLauncher={() => setCurrentScreen('launcher')}
+          onGoToGameModes={handleDriveClick}
+          currentScreen={currentScreen}
+        />
+      )}
+
+      {/* Tutorial Overlay */}
+      {showTutorial && (
+        <Tutorial
+          onComplete={handleTutorialComplete}
+          onSkip={handleTutorialSkip}
         />
       )}
     </div>

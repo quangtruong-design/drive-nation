@@ -11,7 +11,7 @@ interface LeftSidebarProps {
   onEventClick?: () => void;
   onMailClick?: () => void;
   onTrailerClick?: () => void;
-  activeSection?: 'launcher' | 'game-modes' | 'news' | 'event' | 'mail' | 'trailer';
+  activeSection?: 'launcher' | 'game-modes' | 'game-area' | 'news' | 'event' | 'mail' | 'trailer';
 }
 
 const LeftSidebar: React.FC<LeftSidebarProps> = ({

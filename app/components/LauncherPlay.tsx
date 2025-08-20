@@ -10,13 +10,13 @@ interface LauncherPlayProps {
   onDriveClick: () => void;
   onNewsClick: () => void;
   onEventsClick: () => void;
+  onPlayClick: () => void;
   currentScreen: string;
 }
 
-const LauncherPlay: React.FC<LauncherPlayProps> = ({ onDriveClick, onNewsClick, onEventsClick, currentScreen }) => {
+const LauncherPlay: React.FC<LauncherPlayProps> = ({ onDriveClick, onNewsClick, onEventsClick, onPlayClick, currentScreen }) => {
   const handlePlayClick = () => {
-    console.log('Play button clicked');
-    // Add your play logic here
+    onPlayClick();
   };
 
   const handleEventClick = () => {
