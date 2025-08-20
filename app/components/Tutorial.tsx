@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { X, ChevronRight } from 'lucide-react';
 
 interface TutorialProps {
   onComplete: () => void;
@@ -32,35 +32,35 @@ const tutorialSteps: TutorialStep[] = [
     title: "Your Garage",
     description: "Access your collection of vehicles and customize them.",
     targetElement: "garage-card",
-    instruction: "GARAGE"
+    instruction: "YOUR CARS"
   },
   {
     id: 3,
     title: "Gift System",
     description: "Send and receive gifts with other players.",
     targetElement: "gift-drop-card",
-    instruction: "GIFT DROP"
+    instruction: "REDEEM CODE"
   },
   {
     id: 4,
     title: "Latest News",
     description: "Stay updated with game news and announcements.",
     targetElement: "news-card",
-    instruction: "NEWS"
+    instruction: "EVENTS"
   },
   {
     id: 5,
     title: "Achievements",
     description: "Track your progress and unlock achievements.",
     targetElement: "achievement-card",
-    instruction: "ACHIEVEMENTS"
+    instruction: "YOUR SCORES"
   },
   {
     id: 6,
     title: "Help & Support",
     description: "Get help and find answers to common questions.",
     targetElement: "faq-card",
-    instruction: "HELP"
+    instruction: "CONTACT SUPPORT"
   },
   {
     id: 7,
@@ -202,25 +202,35 @@ const Tutorial: React.FC<TutorialProps> = ({
   return (
     <div className="fixed inset-0 z-40 pointer-events-none">
       {/* Blurred Background Overlay */}
-      <div className="absolute inset-0 bg-black/5 backdrop-blur-[1px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] pointer-events-none"></div>
+      
+      {/* Clear Focus Area - Cut out the current step */}
+      <div 
+        className="absolute bg-transparent pointer-events-none"
+        style={{
+          ...getHighlightPosition(),
+          boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.6)',
+          zIndex: 45
+        }}
+      ></div>
       
       {/* Tutorial Content */}
       <div className="relative w-full h-full flex items-center justify-center pointer-events-auto">
         
-        {/* Highlight Box */}
+        {/* Highlight Box Border */}
         <div 
-          className="absolute border-2 border-yellow-400 rounded-lg shadow-[0_0_20px_rgba(255,206,0,0.5)] bg-yellow-400/10 z-50"
+          className="absolute border-2 border-white rounded-lg shadow-[0_0_30px_rgba(255,255,255,0.8)] z-50"
           style={getHighlightPosition()}
         ></div>
 
         {/* Instruction Box with Arrow */}
         <div 
-          className="absolute bg-white rounded-lg shadow-lg border-2 border-yellow-400 p-4 min-w-[120px] z-50"
+          className="absolute bg-white rounded-lg shadow-lg border-2 border-white p-4 min-w-[140px] z-50"
           style={getArrowPosition()}
         >
           <div className="flex items-center gap-2">
-            <span className="font-bold text-lg text-black">{currentTutorialStep.instruction}</span>
-            <ArrowRight className="w-5 h-5 text-yellow-500" />
+            <span className="font-bold text-sm text-black">{currentTutorialStep.instruction}</span>
+            <ChevronRight className="w-5 h-5 text-black" />
           </div>
         </div>
 
