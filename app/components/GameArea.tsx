@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { User } from 'lucide-react';
 import LetsDriveCard from './ui/LetsDriveCard';
+import GarageCard from './ui/GarageCard';
 
 interface GameAreaProps {
   onNewsClick: () => void;
@@ -116,76 +117,80 @@ const GameArea: React.FC<GameAreaProps> = ({
           </div>
 
           {/* Main Game Area Container */}
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-            {/* Left Column - Game Preview */}
-            <div className="lg:col-span-2">
-              <div className="h-full flex items-center justify-center">
-                <LetsDriveCard 
-                  onClick={() => console.log('Let&apos;s Drive clicked!')}
-                  className="w-full max-w-[753px]"
-                />
-              </div>
+          <div className="flex-1 flex flex-col gap-6 mb-8">
+            {/* Cards Row */}
+            <div className="flex items-center justify-center gap-6">
+              <GarageCard 
+                onClick={() => console.log('Garage clicked!')}
+                className="w-[351px] h-[376px]"
+              />
+              <LetsDriveCard 
+                onClick={() => console.log('Let&apos;s Drive clicked!')}
+                className="w-[753px] h-[376px]"
+              />
             </div>
 
             {/* Right Column - Game Controls and Info */}
-            <div className="space-y-6">
-              {/* Game Controls */}
-              <div className="bg-black/30 backdrop-blur-md border border-white/20 rounded-[30px] p-6">
-                <h3 className="text-white font-black text-xl mb-4 tracking-wider">GAME CONTROLS</h3>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">WASD / Arrow Keys</span>
-                    <span className="text-white font-bold text-sm">Move</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Space</span>
-                    <span className="text-white font-bold text-sm">Brake</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Shift</span>
-                    <span className="text-white font-bold text-sm">Boost</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Enter</span>
-                    <span className="text-white font-bold text-sm">Pause</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Game Stats */}
-              <div className="bg-black/30 backdrop-blur-md border border-white/20 rounded-[30px] p-6">
-                <h3 className="text-white font-black text-xl mb-4 tracking-wider">STATISTICS</h3>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Total Races</span>
-                    <span className="text-white font-bold text-sm">0</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Wins</span>
-                    <span className="text-white font-bold text-sm">0</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Best Time</span>
-                    <span className="text-white font-bold text-sm">--:--</span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Total Distance</span>
-                    <span className="text-white font-bold text-sm">0 km</span>
+            <div className="flex justify-center">
+              <div className="w-[351px] space-y-6">
+                {/* Game Controls */}
+                <div className="bg-black/30 backdrop-blur-md border border-white/20 rounded-[30px] p-6">
+                  <h3 className="text-white font-black text-xl mb-4 tracking-wider">GAME CONTROLS</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">WASD / Arrow Keys</span>
+                      <span className="text-white font-bold text-sm">Move</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Space</span>
+                      <span className="text-white font-bold text-sm">Brake</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Shift</span>
+                      <span className="text-white font-bold text-sm">Boost</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Enter</span>
+                      <span className="text-white font-bold text-sm">Pause</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Action Buttons */}
-              <div className="space-y-3">
-                <button className="w-full py-4 bg-white border border-white rounded-[20px] text-black font-black text-lg hover:bg-white/90 transition-all duration-200">
-                  START GAME
-                </button>
-                <button className="w-full py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-[20px] text-white font-bold hover:bg-white/20 transition-all duration-200">
-                  SETTINGS
-                </button>
-                <button className="w-full py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-[20px] text-white font-bold hover:bg-white/20 transition-all duration-200">
-                  LEADERBOARD
-                </button>
+                {/* Game Stats */}
+                <div className="bg-black/30 backdrop-blur-md border border-white/20 rounded-[30px] p-6">
+                  <h3 className="text-white font-black text-xl mb-4 tracking-wider">STATISTICS</h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Total Races</span>
+                      <span className="text-white font-bold text-sm">0</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Wins</span>
+                      <span className="text-white font-bold text-sm">0</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Best Time</span>
+                      <span className="text-white font-bold text-sm">--:--</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-white/80 text-sm">Total Distance</span>
+                      <span className="text-white font-bold text-sm">0 km</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="space-y-3">
+                  <button className="w-full py-4 bg-white border border-white rounded-[20px] text-black font-black text-lg hover:bg-white/90 transition-all duration-200">
+                    START GAME
+                  </button>
+                  <button className="w-full py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-[20px] text-white font-bold hover:bg-white/20 transition-all duration-200">
+                    SETTINGS
+                  </button>
+                  <button className="w-full py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-[20px] text-white font-bold hover:bg-white/20 transition-all duration-200">
+                    LEADERBOARD
+                  </button>
+                </div>
               </div>
             </div>
           </div>
